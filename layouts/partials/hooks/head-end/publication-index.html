@@ -1,0 +1,178 @@
+<style>
+  .publication-index {
+    width: min(72rem, calc(100% - 2rem));
+    margin: 3.5rem auto 6rem;
+  }
+
+  .publication-index-header {
+    padding-bottom: 2.75rem;
+    border-bottom: 1px solid rgb(226 232 240);
+  }
+
+  .publication-eyebrow {
+    margin: 0 0 .7rem;
+    color: rgb(5 150 105);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+  }
+
+  .publication-index h1 {
+    margin: 0;
+    color: rgb(15 23 42);
+    font-size: clamp(2.4rem, 5vw, 4.25rem);
+    font-weight: 650;
+    letter-spacing: -.045em;
+    line-height: 1;
+  }
+
+  .publication-intro {
+    max-width: 44rem;
+    margin: 1.15rem 0 0;
+    color: rgb(71 85 105);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .publication-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 2.6rem;
+    border: 1px solid rgb(226 232 240);
+    background: rgb(226 232 240);
+  }
+
+  .publication-stat {
+    min-height: 6.7rem;
+    padding: 1.1rem 1.2rem;
+    background: white;
+  }
+
+  .publication-stat-number,
+  .publication-stat-label {
+    display: block;
+  }
+
+  .publication-stat-number {
+    color: rgb(15 23 42);
+    font-size: 1.75rem;
+    font-weight: 650;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+  }
+
+  .publication-stat-label {
+    margin-top: .35rem;
+    color: rgb(100 116 139);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+
+  .publication-years {
+    margin-top: 3.5rem;
+  }
+
+  .publication-year + .publication-year {
+    margin-top: 3.3rem;
+  }
+
+  .publication-year-heading {
+    display: flex;
+    align-items: baseline;
+    gap: .85rem;
+    padding-bottom: .8rem;
+    border-bottom: 2px solid rgb(15 23 42);
+  }
+
+  .publication-year-heading h2 {
+    margin: 0;
+    color: rgb(15 23 42);
+    font-size: 1.55rem;
+    font-weight: 650;
+    letter-spacing: -.025em;
+  }
+
+  .publication-year-heading span {
+    color: rgb(100 116 139);
+    font-size: .82rem;
+  }
+
+  .publication-year-list {
+    padding-top: 1.35rem;
+  }
+
+  .publication-index .pub-list-item {
+    max-width: none;
+    margin-bottom: 1.55rem !important;
+    padding-left: 1.25rem;
+    border-left: 2px solid rgb(203 213 225);
+    line-height: 1.7;
+  }
+
+  .publication-index .pub-list-item:hover {
+    border-left-color: rgb(5 150 105);
+  }
+
+  .publication-index .publication-title {
+    color: rgb(15 23 42);
+    font-weight: 550;
+  }
+
+  .publication-index .li-cite-author .font-bold,
+  .publication-index .li-cite-author .font-bold a {
+    text-decoration: underline;
+    text-decoration-thickness: .08em;
+    text-underline-offset: .18em;
+  }
+
+  .publication-index .publication-actions {
+    margin-top: .4rem;
+  }
+
+  html.dark .publication-index-header,
+  html.dark .publication-stats {
+    border-color: rgb(51 65 85);
+  }
+
+  html.dark .publication-stats {
+    background: rgb(51 65 85);
+  }
+
+  html.dark .publication-stat {
+    background: rgb(21 32 40);
+  }
+
+  html.dark .publication-index h1,
+  html.dark .publication-stat-number,
+  html.dark .publication-year-heading h2,
+  html.dark .publication-index .publication-title {
+    color: rgb(241 245 249);
+  }
+
+  html.dark .publication-intro,
+  html.dark .publication-stat-label,
+  html.dark .publication-year-heading span {
+    color: rgb(148 163 184);
+  }
+
+  html.dark .publication-year-heading {
+    border-color: rgb(226 232 240);
+  }
+
+  html.dark .publication-index .pub-list-item {
+    border-left-color: rgb(71 85 105);
+  }
+
+  @media (max-width: 720px) {
+    .publication-index {
+      margin-top: 2.25rem;
+    }
+
+    .publication-stat {
+      min-height: 5.8rem;
+      padding: .9rem;
+    }
+  }
+</style>

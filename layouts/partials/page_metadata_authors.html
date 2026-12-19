@@ -1,0 +1,58 @@
+{{/* Display author names with conventional contribution markers. */}}
+
+{{- $taxonomy := "authors" -}}
+{{- if .Param $taxonomy -}}
+  {{- range $index, $value := .GetTerms $taxonomy -}}
+    {{- $highlight_name := $value.Page.Params.highlight_name | default false -}}
+    {{- $author_name := lower ($value.LinkTitle | plainify) -}}
+    {{- $author_slug := "" -}}
+    {{- with $value.Page.File -}}
+      {{- $author_slug = lower .ContentBaseName -}}
+    {{- end -}}
+    {{- $is_equal_contributor := false -}}
+    {{- $is_corresponding_author := false -}}
+
+    {{- range $.Params.equal_contributors | default (slice) -}}
+      {{- $marked_author := lower . -}}
+      {{- if or (eq $marked_author $author_slug) (eq $marked_author $author_name) -}}
+        {{- $is_equal_contributor = true -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- range $.Params.corresponding_authors | default (slice) -}}
+      {{- $marked_author := lower . -}}
+      {{- if or (eq $marked_author $author_slug) (eq $marked_author $author_name) -}}
+        {{- $is_corresponding_author = true -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- with (index ($.Params.author_notes | default (slice)) $index) -}}
+      {{- $note := lower . -}}
+      {{- if strings.Contains $note "equal contribution" -}}
+        {{- $is_equal_contributor = true -}}
+      {{- end -}}
+      {{- if strings.Contains $note "corresponding" -}}
+        {{- $is_corresponding_author = true -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- if and (not $is_corresponding_author) (or (eq $author_slug "admin") (eq $author_name "xudong zhu") (eq $author_name "朱旭东")) -}}
+      {{- range $.Params.tags | default (slice) -}}
+        {{- if strings.Contains (lower .) "corresponding" -}}
+          {{- $is_corresponding_author = true -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- if gt $index 0 }}, {{ end -}}
+    <span {{ if $highlight_name }}class="font-bold"{{ end }}>
+      {{- if $value.RelPermalink -}}
+        <a href="{{ $value.RelPermalink }}">{{ $value.LinkTitle }}</a>
+      {{- else -}}
+        {{- $value.LinkTitle -}}
+      {{- end -}}
+      {{- if $is_equal_contributor -}}<sup class="author-marker">†</sup>{{- end -}}
+      {{- if $is_corresponding_author -}}<sup class="author-marker">*</sup>{{- end -}}
+    </span>
+  {{- end -}}
+{{- end -}}

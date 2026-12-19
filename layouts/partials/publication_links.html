@@ -1,0 +1,38 @@
+{{ $is_list := .is_list }}
+{{ $page := .page }}
+{{ $class_size := cond $is_list "hb-attachment-small" "hb-attachment-large" }}
+
+{{ $pdf := "" }}
+{{ $resource := $page.Resources.GetMatch (printf "%s.pdf" $page.File.ContentBaseName) }}
+{{ with $resource }}
+  {{ $pdf = .RelPermalink }}
+{{ else }}
+  {{ with $page.Params.url_pdf }}
+    {{ $pdf = strings.TrimPrefix "/" . | relURL }}
+  {{ end }}
+{{ end }}
+
+{{ with $pdf }}
+<a class="hb-attachment-link {{ $class_size }}" href="{{ . }}" target="_blank" rel="noopener">
+  {{ partial "functions/get_icon" (dict "name" "document-text" "attributes" "style=\"height: 1em\" class='inline-block'") }}
+  PDF
+</a>
+{{ end }}
+
+{{ with $page.Params.doi }}
+  {{ $doi := . | replaceRE "^https?://doi\\.org/" "" }}
+  <a class="hb-attachment-link {{ $class_size }}" href="https://doi.org/{{ $doi }}" target="_blank" rel="noopener">
+    {{ partial "functions/get_icon" (dict "name" "link" "attributes" "style=\"height: 1em\" class='inline-block'") }}
+    DOI
+  </a>
+{{ end }}
+
+{{ range $page.Params.links }}
+  {{ if eq (lower (.name | default "")) "arxiv" }}
+    {{ $link := .url | default "" }}
+    <a class="hb-attachment-link {{ $class_size }}" href="{{ $link | safeURL }}" target="_blank" rel="noopener">
+      {{ partial "functions/get_icon" (dict "name" "link" "attributes" "style=\"height: 1em\" class='inline-block'") }}
+      arXiv
+    </a>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,51 @@
+{{ $item := .item }}
+{{ $has_equal_contributor := false }}
+{{ range $item.Params.equal_contributors | default (slice) }}
+  {{ $has_equal_contributor = true }}
+{{ end }}
+{{ range $item.Params.author_notes | default (slice) }}
+  {{ if strings.Contains (lower .) "equal contribution" }}
+    {{ $has_equal_contributor = true }}
+  {{ end }}
+{{ end }}
+{{ $has_corresponding_author := false }}
+{{ with $item.Params.corresponding_authors }}
+  {{ range . }}
+    {{ $has_corresponding_author = true }}
+  {{ end }}
+{{ end }}
+{{ range $item.Params.tags | default (slice) }}
+  {{ if strings.Contains (lower .) "corresponding" }}
+    {{ $has_corresponding_author = true }}
+  {{ end }}
+{{ end }}
+
+<div class="pub-list-item view-citation" style="margin-bottom: 1rem">
+  <div class="publication-title">{{ $item.Title }}</div>
+  <div class="publication-authors article-metadata li-cite-author">
+    {{ partial "page_metadata_authors" $item }}
+    {{ if or $has_equal_contributor $has_corresponding_author }}
+      <span class="corresponding-note">(
+        {{- if $has_equal_contributor }}† equal contribution{{ end -}}
+        {{- if and $has_equal_contributor $has_corresponding_author }} · {{ end -}}
+        {{- if $has_corresponding_author }}* corresponding author{{ end -}}
+      )</span>
+    {{ end }}
+  </div>
+  <div class="publication-venue">
+    {{ if $item.Params.publication_short }}
+      {{- $item.Params.publication_short | markdownify -}}
+    {{ else if $item.Params.publication }}
+      {{- $item.Params.publication | markdownify -}}
+    {{ end }}
+    {{- with $item.Params.volume }}, {{ . }}{{ end -}}
+    {{- with $item.Params.issue }} ({{ . }}){{ end -}}
+    {{- with $item.Params.pages }}, {{ . }}{{ end -}}
+    {{- with $item.Params.article_number }}, {{ . }}{{ end -}}
+    {{- with $item.Params.publication_details }}, {{ . }}{{ end -}}
+    {{- if or $item.Params.publication_short $item.Params.publication }} ({{ $item.Date.Format "2006" }}){{ end -}}.
+  </div>
+  <div class="publication-actions flex space-x-3">
+    {{ partial "publication_links" (dict "page" $item "is_list" true) }}
+  </div>
+</div>

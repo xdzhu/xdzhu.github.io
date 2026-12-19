@@ -7,21 +7,18 @@ main:
   - name: Home
     url: /
     weight: 10
-  - name: Papers
-    url: /#papers
+  - name: Publications
+    url: /publication/
     weight: 11
-  - name: Events
-    url: /#events
+  - name: Codes
+    url: /projects/
     weight: 12
-  - name: Posts
-    url: /#news
+  - name: Events
+    url: /event/
     weight: 13
-  - name: Experience
-    url: experience/
+  - name: CV
+    url: /experience/
     weight: 20
-  - name: Projects
-    url: projects/
+  - name: Contact ↗
+    url: mailto:zhuxudong@mail.ustc.edu.cn
     weight: 30
-  # - name: Teaching
-  #   url: teaching/
-  #   weight: 40

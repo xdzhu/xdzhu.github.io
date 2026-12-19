@@ -6,6 +6,6 @@ tags:
   - Python & C++
 ---
 
-PYATB, Python ab initio tight binding simuation package, a python package for computing electronic structures and related properties based on the ab initio tight binding Hamiltonian.
+PYATB computes electronic structures and related properties from ab initio tight-binding Hamiltonians. I contributed to the development repository linked here.
 
 <!--more-->

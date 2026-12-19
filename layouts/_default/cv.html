@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $author := site.GetPage "/authors/admin" }}
+{{ $profile := $author.Params }}
+
+<main class="academic-home academic-cv" lang="zh-Hans">
+  <header class="academic-cv-header">
+    <h1>{{ $profile.alternate_name }} <span lang="en">{{ $author.Title }}</span></h1>
+    <p class="academic-role">特任副研究员 · 凝聚态物理博士</p>
+    {{ with index $profile.organizations 0 }}
+      <p class="academic-affiliation"><a href="{{ .url }}">合肥综合性国家科学中心人工智能研究院</a></p>
+    {{ end }}
+    <div class="academic-links">
+      {{ range slice "at-symbol" "academicons/google-scholar" "academicons/orcid" }}
+        {{ range where $profile.profiles "icon" . }}
+          <a href="{{ .url }}">
+            {{ partial "functions/get_icon" (dict "name" .icon "attributes" "aria-hidden=\"true\"") }}
+            {{ if eq .icon "at-symbol" }}邮箱{{ else }}{{ .label }}{{ end }}
+          </a>
+        {{ end }}
+      {{ end }}
+    </div>
+  </header>
+
+  <nav class="academic-cv-toc" aria-label="简历目录">{{ .TableOfContents }}</nav>
+  <article class="academic-cv-body">{{ .Content }}</article>
+  <a class="academic-more" href="{{ (site.GetPage "/publication").RelPermalink }}">查看网站论文列表 →</a>
+</main>
+{{ end }}

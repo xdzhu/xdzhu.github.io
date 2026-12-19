@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{ $author := site.GetPage "/authors/admin" }}
+{{ $profile := $author.Params }}
+{{ $publications := site.GetPage "/publication" }}
+{{ $events := site.GetPage "/event" }}
+{{ $papers := where $publications.RegularPages "Params.featured" true }}
+
+<main class="academic-home">
+  <section class="academic-hero" aria-labelledby="academic-name">
+    <div class="academic-intro">
+      <h1 id="academic-name">{{ $author.Title }}{{ with $profile.alternate_name }} <span lang="zh-Hans">({{ . }})</span>{{ end }}</h1>
+      <p class="academic-role">{{ $profile.role }}</p>
+      {{ with index $profile.organizations 0 }}
+        <p class="academic-affiliation"><a href="{{ .url }}">{{ .name }}</a></p>
+      {{ end }}
+      <p class="academic-bio">{{ $profile.research_bio }} I received my Ph.D. in condensed matter physics from the University of Science and Technology of China (USTC).</p>
+      <div class="academic-links" aria-label="Academic profiles">
+        {{ range slice "academicons/google-scholar" "academicons/orcid" "brands/github" }}
+          {{ range where $profile.profiles "icon" . }}
+          <a href="{{ .url }}"{{ if eq .icon "academicons/google-scholar" }} class="academic-primary"{{ end }}>
+            {{ partial "functions/get_icon" (dict "name" .icon "attributes" "aria-hidden=\"true\"") }}
+            {{ .label }}
+          </a>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+    {{ with $author.Resources.GetMatch "avatar*" }}
+      {{ $portrait := .Fill "640x480 Center webp q85" }}
+      <img class="academic-portrait" src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="{{ $author.Title }} at Sayram Lake">
+    {{ end }}
+  </section>
+
+  <section id="papers" class="academic-section" aria-labelledby="featured-title">
+    <h2 id="featured-title">Featured Publications</h2>
+    <div class="academic-papers">
+      {{ range first 3 $papers.ByDate.Reverse }}
+        <article class="academic-paper">
+          {{ $alt := .Params.figure_alt | default .Title }}
+          {{ with .Resources.GetMatch "result-figure.*" }}
+            {{ $image := .Resize "800x webp q88" }}
+            <div class="academic-figure">
+              <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+            </div>
+          {{ end }}
+          <div class="academic-paper-copy">
+            <p class="academic-meta">{{ .Params.publication_short | default .Params.publication }} · {{ .Date.Year }}</p>
+            <h3>{{ .Params.short_title | default .Title }}</h3>
+            <p>{{ .Params.summary | default .Summary }}</p>
+            <div class="academic-links academic-paper-links">
+              {{ partial "publication_links" (dict "page" . "is_list" true) }}
+            </div>
+          </div>
+        </article>
+      {{ end }}
+    </div>
+    <a class="academic-more" href="{{ $publications.RelPermalink }}">All publications →</a>
+  </section>
+
+  {{ with site.GetPage .Params.highlighted_project }}
+    <section id="codes" class="academic-section" aria-labelledby="codes-title">
+      <h2 id="codes-title">Codes</h2>
+      <div class="academic-code">
+        <div>
+          <h3>{{ .Title }}</h3>
+          <p>{{ .Params.summary }}</p>
+        </div>
+        <div class="academic-links">
+          <a class="academic-primary" href="{{ .Params.documentation_url }}">Documentation ↗</a>
+          <a href="{{ .Params.external_link }}">{{ partial "functions/get_icon" (dict "name" "brands/github" "attributes" "aria-hidden=\"true\"") }} GitHub</a>
+        </div>
+      </div>
+      <a class="academic-more" href="{{ (site.GetPage "/projects").RelPermalink }}">All codes →</a>
+    </section>
+  {{ end }}
+
+  <section id="events" class="academic-section" aria-labelledby="events-title">
+    <h2 id="events-title">Events</h2>
+    <ul class="academic-events">
+      {{ range first 3 $events.RegularPages.ByDate.Reverse }}
+        <li>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
+    <a class="academic-more" href="{{ $events.RelPermalink }}">All events →</a>
+  </section>
+</main>
+{{ end }}

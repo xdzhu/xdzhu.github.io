@@ -1,0 +1,26 @@
+{{ if .IsHome }}
+  {{ $author := site.GetPage "/authors/admin" }}
+  {{ $profile := $author.Params }}
+  {{ $organization := index $profile.organizations 0 }}
+  {{ $sameAs := slice }}
+  {{ range (where $profile.profiles "icon" "in" (slice "academicons/google-scholar" "academicons/orcid" "brands/github")) }}
+    {{ $sameAs = $sameAs | append .url }}
+  {{ end }}
+  {{ $person := dict
+    "@type" "Person"
+    "@id" (printf "%s#person" .Permalink)
+    "name" $author.Title
+    "alternateName" $profile.alternate_name
+    "url" .Permalink
+    "jobTitle" $profile.role
+    "description" $profile.research_bio
+    "worksFor" (dict "@type" "Organization" "name" $organization.name "url" $organization.url)
+    "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "University of Science and Technology of China" "url" "https://www.ustc.edu.cn/")
+    "sameAs" $sameAs
+  }}
+  {{ with $author.Resources.GetMatch "avatar*" }}
+    {{ $person = merge $person (dict "image" (.Fill "640x480 Center webp q85").Permalink) }}
+  {{ end }}
+  {{ $schema := dict "@context" "https://schema.org" "@type" "ProfilePage" "url" .Permalink "mainEntity" $person }}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{ end }}

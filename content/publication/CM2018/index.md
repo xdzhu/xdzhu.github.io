@@ -7,17 +7,23 @@ title: 'Rapid Identification of the Layer Number of Large-Area Graphene on Coppe
 authors:
 - Zhikai Qi
 - admin
-- ET AL
+- Hongchang Jin
+- Tiezhu Zhang
+- Xianghua Kong
+- Rodney S. Ruoff
 - Zhenhua Qiao
 - Hengxing Ji
 
-# Author notes (optional)
-author_notes:
-  - 'Equal contribution'
-  - 'Equal contribution'
+# Mark author roles by name instead of by list position.
+equal_contributors:
+- Zhikai Qi
+- admin
+corresponding_authors:
+- Zhenhua Qiao
+- Hengxing Ji
 
-date: '2018-02-018T00:00:00Z'
-doi: #'https://pubs.acs.org/doi/10.1021/acs.chemmater.7b05377'
+date: '2018-03-15T00:00:00Z'
+doi: "10.1021/acs.chemmater.7b05377"
 
 # Schedule page publish date (NOT publication's date).
 publishDate: '2018-02-01T00:00:00Z'
@@ -29,6 +35,9 @@ publication_types: ["article-journal"]
 
 # Publication name and optional abbreviated publication name.
 publication: "Chemistry of Materials"
+volume: "30"
+issue: "6"
+pages: "2067–2073"
 publication_short: ""
 
 abstract: Chemical vapor deposition (CVD) on Cu foils emerged as an important method for preparing high-quality and large-area graphene films for practical applications. However, to date it remains challenging to rapidly identify the structural features, especially the layer numbers, of CVD-graphene directly on Cu substrate. Herein, we report an O-2-plasma-assisted approach for identifying the coverage, wrinkles, domain size, and layer number of large-area graphene films on Cu foils by optical microscopy. The wrinkles and grain boundaries of five-layer graphene can be observed with a grayscale increment of similar to 23.4% per one graphene layer after O-2-plasma treatment for only 15 s, which allows for checking graphene on Cu foils with a sample size of 17 cm x 20 cm in a few minutes. The Raman spectroscopy and X-ray photoelectron spectroscopy presents a strong layer number dependence of both the plasma induced graphene defects and Cu oxides, which, as indicated by molecular dynamic simulation, is responsible for the improved image contrast as a result of the interaction between O-ions and graphene with different layer numbers. We expect that this O-2-plasma-assisted method would be applied to meter-scale samples if atmospheric-pressure plasma is used and therefore will be beneficial for the fast evaluation of CVD-graphene in both laboratory and industry.
@@ -45,10 +54,8 @@ tags:
 featured: false
 
 # Custom links (uncomment lines below)
-links:
-- name: "Link"
-  url: 'https://pubs.acs.org/doi/10.1021/acs.chemmater.7b05377'
-url_pdf: 'http://staff.ustc.edu.cn/~qiao/source/acs.chemmater.7b05377.pdf'
+links: []
+url_pdf: /uploads/papers/2018-graphene-layer-identification.pdf
 url_code: ''
 url_dataset: ''
 url_poster: ''
@@ -77,15 +84,5 @@ projects:
 #   Simply enter your slide deck's filename without extension.
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
-slides: example
+slides: ""
 ---
-
-{{% callout note %}}
-Click the _Cite_ button above to demo the feature to enable visitors to import publication metadata into their reference management software.
-{{% /callout %}}
-
-{{% callout note %}}
-Create your slides in Markdown - click the _Slides_ button to check out the example.
-{{% /callout %}}
-
-Add the publication's **full text** or **supplementary notes** here. You can use rich formatting such as including [code, math, and images](https://docs.hugoblox.com/content/writing-markdown-latex/).

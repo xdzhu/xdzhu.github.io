@@ -5,8 +5,8 @@
 
 # Website name
 title: 'Xudong Zhu (朱旭东)'
-# Website URL 'https://xdzhu.github.io'
-baseURL: ''
+# Canonical production site. Hugo server supplies its own local preview URL.
+baseURL: 'https://xdzhu.github.io/'
 
 ############################
 ## LANGUAGE

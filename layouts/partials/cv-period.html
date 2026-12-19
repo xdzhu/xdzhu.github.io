@@ -1,0 +1,8 @@
+{{- with .date_start -}}
+  <time datetime="{{ time.Format "2006-01" . }}">{{ time.Format "Jan 2006" . }}</time> –{{ " " }}
+{{- end -}}
+{{- with .date_end -}}
+  <time datetime="{{ time.Format "2006-01" . }}">{{ time.Format "Jan 2006" . }}</time>
+{{- else -}}
+  Present
+{{- end -}}

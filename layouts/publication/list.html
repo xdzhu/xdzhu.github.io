@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{ $journalArticles := .Pages.ByDate.Reverse }}
+{{ $led := 0 }}
+{{ $authorNames := slice "admin" "xudong zhu" "朱旭东" }}
+{{ range $journalArticles }}
+  {{ $roles := union (.Params.equal_contributors | default (slice)) (.Params.corresponding_authors | default (slice)) }}
+  {{ with .Params.authors }}
+    {{ $roles = $roles | append (index . 0) }}
+  {{ end }}
+  {{ $isLed := false }}
+  {{ range $roles }}
+    {{ if in $authorNames (lower .) }}
+      {{ $isLed = true }}
+    {{ end }}
+  {{ end }}
+  {{ if $isLed }}
+    {{ $led = add $led 1 }}
+  {{ end }}
+{{ end }}
+{{ $scholar := (site.GetPage "/authors/admin").Params.profiles }}
+
+<main class="publication-index">
+  <header class="publication-index-header">
+    <div>
+      <h1>{{ .Title }}</h1>
+    </div>
+
+    <div class="publication-stats" aria-label="Publication summary">
+      <div class="publication-stat">
+        <span class="publication-stat-number">{{ len $journalArticles }}</span>
+        <span class="publication-stat-label">Journal articles</span>
+      </div>
+      <div class="publication-stat">
+        <span class="publication-stat-number">{{ $led }}</span>
+        <span class="publication-stat-label">Journal articles as first, co-first, or corresponding author</span>
+      </div>
+    </div>
+    {{ with site.Data.scholar }}
+      {{ $snapshot := . }}
+      {{ range where $scholar "icon" "academicons/google-scholar" }}
+        <p class="publication-intro">
+          <a href="{{ .url }}" class="underline">{{ $snapshot.citations }} Google Scholar citations</a>
+          · <time datetime="{{ $snapshot.as_of }}">{{ time.Format "Jan 2, 2006" $snapshot.as_of }}</time>
+        </p>
+      {{ end }}
+    {{ end }}
+  </header>
+
+  <div class="publication-years">
+    {{ range $journalArticles.GroupByDate "2006" }}
+      <section class="publication-year" aria-labelledby="year-{{ .Key }}">
+        <div class="publication-year-heading">
+          <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+          <span>{{ len .Pages }} {{ cond (eq (len .Pages) 1) "record" "records" }}</span>
+        </div>
+        <div class="publication-year-list">
+          {{ range .Pages }}
+            {{ partial "views/citation.html" (dict "item" .) }}
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </div>
+</main>
+{{ end }}

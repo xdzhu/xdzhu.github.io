@@ -4,15 +4,16 @@ authors:
 - Shi Yin
 - Xinyang Pan
 - admin
-- ET AL
+- Tianyu Gao
+- Haochong Zhang
 - Feng Wu
 - Lixin He
-author_notes:
-- "Equal contribution"
-- "Equal contribution"
+corresponding_authors:
+- Shi Yin
+- Lixin He
 
 date:  "2024-11-12T00:00:00Z"
-doi: "https://doi.org/10.1088/2632-2153/ad8d30"
+doi: "10.1088/2632-2153/ad8d30"
 
 # Schedule page publish date 
 publishDate: "2024-11-12T00:00:00Z"
@@ -24,6 +25,9 @@ publication_types: ["article-journal"]
 
 # Publication name and optional abbreviated publication name.
 publication: "Machine Learning: Science and Technology"
+volume: "5"
+issue: "4"
+article_number: "045038"
 publication_short: ""
 
 abstract: Deep learning for predicting the electronic-structure Hamiltonian of quantum systems necessitates satisfying the covariance laws, among which achieving SO(3)-equivariance without sacrificing the non-linear expressive capability of networks remains unsolved. To navigate the harmonization between SO(3)-equivariance and expressiveness, we propose HarmoSE, a deep learning method synergizing two distinct categories of neural mechanisms as a two-stage encoding and regression framework. The first stage corresponds to group theory-based neural mechanisms with inherent SO(3)-equivariant properties prior to the parameter learning process, while the second stage is characterized by a non-linear 3D graph Transformer network we propose, featuring high capability on non-linear expressiveness. Their combination lies in the point that, the first stage predicts baseline Hamiltonians with abundant SO(3)-equivariant features extracted, assisting the second stage in empirical learning of equivariance; and in turn, the second stage refines the first stage's output as a fine-grained prediction of Hamiltonians using powerful non-linear neural mappings, compensating for the intrinsic weakness on non-linear expressiveness capability of mechanisms in the first stage. Our method enables precise, generalizable predictions while capturing SO(3)-equivariance under rotational transformations, and achieves state-of-the-art performance in Hamiltonian prediction tasks under multiple Mean Absolute Error (MAE) metrics, such as the average MAE across all samples and matrix elements, the MAE for challenging samples, the MAE for different Hamiltonian blocks, and the MAE for the challenging blocks. It also demonstrates significant improvements in accuracy for downstream quantities, such as occupied orbital energy and the electronic wavefunction, as measured by MAE and cosine similarity, respectively.
@@ -36,12 +40,10 @@ tags:
 - AI For Science
 
 # Display this page in the Featured widget?
-featured: true
+featured: false
 
-links:
-- name: Link
-  url: https://iopscience.iop.org/article/10.1088/2632-2153/ad8d30
-url_pdf: https://iopscience.iop.org/article/10.1088/2632-2153/ad8d30
+links: []
+url_pdf: /uploads/papers/2024-harmose.pdf
 url_code: ''
 url_dataset: ''
 url_poster: ''
@@ -69,15 +71,5 @@ projects: []
 #   Simply enter your slide deck's filename without extension.
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
-slides: example
+slides: ""
 ---
-
-{{% callout note %}}
-Click the *Cite* button above to demo the feature to enable visitors to import publication metadata into their reference management software.
-{{% /callout %}}
-
-{{% callout note %}}
-Create your slides in Markdown - click the *Slides* button to check out the example.
-{{% /callout %}}
-
-Add the publication's **full text** or **supplementary notes** here. You can use rich formatting such as including [code, math, and images](https://docs.hugoblox.com/content/writing-markdown-latex/).
