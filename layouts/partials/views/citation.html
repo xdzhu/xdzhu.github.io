@@ -26,7 +26,7 @@
     {{ partial "page_metadata_authors" $item }}
     {{ if or $has_equal_contributor $has_corresponding_author }}
       <span class="corresponding-note">(
-        {{- if $has_equal_contributor }}† equal contribution{{ end -}}
+        {{- if $has_equal_contributor }}# co-first author{{ end -}}
         {{- if and $has_equal_contributor $has_corresponding_author }} · {{ end -}}
         {{- if $has_corresponding_author }}* corresponding author{{ end -}}
       )</span>

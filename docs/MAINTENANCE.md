@@ -32,7 +32,7 @@ authors:
 - admin
 - Last Author
 
-# Optional: do not type † or * into author names manually.
+# Optional: list co-first and corresponding authors by name below.
 # The website adds the superscripts and explanatory note automatically.
 equal_contributors:
 - First Author
@@ -71,7 +71,7 @@ Optional longer description of the paper.
 The resulting author line is rendered as:
 
 ```text
-First Author†, Xudong Zhu†*, Last Author* († equal contribution · * corresponding author)
+First Author#, Xudong Zhu#*, Last Author* (# co-first author · * corresponding author)
 ```
 
 ## Publication-page behaviour
