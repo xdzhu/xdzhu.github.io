@@ -107,15 +107,17 @@ The homepage lists the three newest events automatically.
 | Chinese CV | `content/experience.md` |
 | Navigation | `config/_default/menus.yaml` |
 
-## Future daily citation sync
+## Weekly Google Scholar citations
 
-The Publications page reads the dated citation snapshot in `data/scholar.yaml`.
-Update the count and date together after checking the linked Scholar profile.
-First-author, equal-contribution, and corresponding-author roles are counted
-once per paper using the publication metadata.
+Every Monday at 08:17 China time, [Update Google Scholar citations](https://github.com/xdzhu/xdzhu.github.io/actions/workflows/scholar.yml)
+checks the public profile for `JcgLVdUAAAAJ`. Use **Run workflow** on `main` for a manual check.
+Only the all-time citation count and the successful check date go into `data/scholar.yaml`.
+Papers, PDFs and author roles remain under manual control. Pull the latest main branch before editing locally.
 
-This is not enabled yet. When the site is ready to be published, use a scheduled
-GitHub Action with a Google Scholar-compatible provider such as SerpAPI. Store the
-provider key in a GitHub Actions Secret; do not put it in this repository. The
-action should update citation data and flag newly detected records for review,
-rather than publishing unverified papers or PDFs automatically.
+If Scholar blocks access, the profile or table cannot be verified, or the count changes by
+more than 25% (minimum threshold of 20), the check fails and the previous snapshot stays in place.
+For a manual correction, verify **Citations → All** on the profile and edit both YAML fields together.
+The workflow requests a separate Pages build after a successful check. If deployment fails,
+rerun **Deploy website to GitHub Pages**. Hugo embeds the verified values and publishes
+`/scholar.json`. The USTC mirror reads this small file when available and otherwise retains
+the values from its last local build.
