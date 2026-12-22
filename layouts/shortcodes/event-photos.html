@@ -1,0 +1,13 @@
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:start">
+  {{ range .Page.Params.photos }}
+    {{ $photo := $.Page.Resources.GetMatch .file }}
+    {{ $preview := $photo.Fit "1200x1400 webp q85" }}
+    <figure style="flex:{{ div (mul 2.0 $preview.Width) $preview.Height }} 1 0;min-width:min(100%,16rem);margin:0">
+      <a href="{{ $photo.RelPermalink }}">
+        <img src="{{ $preview.RelPermalink }}" alt="{{ .alt }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}"
+             style="display:block;width:100%;height:auto;margin:0;border-radius:.5rem">
+      </a>
+      <figcaption style="margin-top:.5rem">{{ .caption }}</figcaption>
+    </figure>
+  {{ end }}
+</div>
