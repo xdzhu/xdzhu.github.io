@@ -2,7 +2,7 @@ name: Update Google Scholar citations
 
 on:
   schedule:
-    - cron: '17 0 * * 1'  # Monday 08:17 in China
+    - cron: '17 0 * * *'  # Daily at 08:17 in China
   workflow_dispatch:
 
 concurrency:

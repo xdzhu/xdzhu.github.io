@@ -107,15 +107,16 @@ The homepage lists the three newest events automatically.
 | Chinese CV | `content/experience.md` |
 | Navigation | `config/_default/menus.yaml` |
 
-## Weekly Google Scholar citations
+## Daily Google Scholar citations
 
-Every Monday at 08:17 China time, [Update Google Scholar citations](https://github.com/xdzhu/xdzhu.github.io/actions/workflows/scholar.yml)
+Every day at 08:17 China time, [Update Google Scholar citations](https://github.com/xdzhu/xdzhu.github.io/actions/workflows/scholar.yml)
 checks the public profile for `JcgLVdUAAAAJ`. Use **Run workflow** on `main` for a manual check.
 Only the all-time citation count and the successful check date go into `data/scholar.yaml`.
 Papers, PDFs and author roles remain under manual control. Pull the latest main branch before editing locally.
 
 If Scholar blocks access, the profile or table cannot be verified, or the count changes by
-more than 25% (minimum threshold of 20), the check fails and the previous snapshot stays in place.
+more than 25% (minimum threshold of 20), the previous snapshot stays in place.
+The next scheduled check runs the following morning.
 For a manual correction, verify **Citations → All** on the profile and edit both YAML fields together.
 The workflow requests a separate Pages build after a successful check. If deployment fails,
 rerun **Deploy website to GitHub Pages**. Hugo embeds the verified values and publishes
