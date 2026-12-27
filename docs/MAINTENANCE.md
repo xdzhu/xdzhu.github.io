@@ -114,9 +114,11 @@ checks the public profile for `JcgLVdUAAAAJ`. Use **Run workflow** on `main` for
 Only the all-time citation count and the successful check date go into `data/scholar.yaml`.
 Papers, PDFs and author roles remain under manual control. Pull the latest main branch before editing locally.
 
-An HTTP 403 from Scholar logs a warning and ends the check successfully without saving
-or publishing. The next scheduled check runs the following morning. Other HTTP errors,
-invalid profiles or tables, and changes over 25% (minimum threshold of 20) still fail the check.
+If Scholar is unreachable, returns an HTTP error or challenge, or the author or count cannot
+be verified, the run logs a warning and skips saving and publishing. The same applies to a
+change over 25% (minimum threshold of 20). The previous count and date remain intact until
+a verified check succeeds. The next scheduled check runs the following morning.
+Script errors, file errors, failed pushes and deployment failures still raise errors.
 For a manual correction, verify **Citations → All** on the profile and edit both YAML fields together.
 The workflow requests a separate Pages build after a successful check. If deployment fails,
 rerun **Deploy website to GitHub Pages**. Hugo embeds the verified values and publishes
