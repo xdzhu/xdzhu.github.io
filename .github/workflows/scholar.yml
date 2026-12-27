@@ -16,6 +16,8 @@ jobs:
     if: github.repository == 'xdzhu/xdzhu.github.io' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      verified: ${{ steps.scholar.outputs.verified }}
     permissions:
       contents: write
     steps:
@@ -23,11 +25,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Read only the public profile total
+        id: scholar
         run: |
           python3 -m venv "$RUNNER_TEMP/scholar"
           "$RUNNER_TEMP/scholar/bin/pip" install --quiet beautifulsoup4==4.13.5
           "$RUNNER_TEMP/scholar/bin/python" scripts/update_scholar.py
       - name: Save the verified count and check date
+        if: steps.scholar.outputs.verified == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -41,6 +45,7 @@ jobs:
 
   publish:
     needs: refresh
+    if: needs.refresh.outputs.verified == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:

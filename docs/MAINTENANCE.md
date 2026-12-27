@@ -114,11 +114,12 @@ checks the public profile for `JcgLVdUAAAAJ`. Use **Run workflow** on `main` for
 Only the all-time citation count and the successful check date go into `data/scholar.yaml`.
 Papers, PDFs and author roles remain under manual control. Pull the latest main branch before editing locally.
 
-If Scholar blocks access, the profile or table cannot be verified, or the count changes by
-more than 25% (minimum threshold of 20), the previous snapshot stays in place.
-The next scheduled check runs the following morning.
+An HTTP 403 from Scholar logs a warning and ends the check successfully without saving
+or publishing. The next scheduled check runs the following morning. Other HTTP errors,
+invalid profiles or tables, and changes over 25% (minimum threshold of 20) still fail the check.
 For a manual correction, verify **Citations → All** on the profile and edit both YAML fields together.
 The workflow requests a separate Pages build after a successful check. If deployment fails,
 rerun **Deploy website to GitHub Pages**. Hugo embeds the verified values and publishes
-`/scholar.json`. The USTC mirror reads this small file when available and otherwise retains
-the values from its last local build.
+`/scholar.json`. The USTC mirror uses the newer of the embedded and fetched snapshots.
+Both sites show only the profile link if JavaScript is disabled or the last verified date
+is more than 30 calendar days old in China. A fresh snapshot restores the count and date.

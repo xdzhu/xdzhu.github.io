@@ -1,7 +1,9 @@
 """Refresh only the all-time citation count on Xudong Zhu's public profile."""
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
@@ -49,7 +51,22 @@ def update(html, path=SNAPSHOT):
     print(f"Verified {total} citations on {today} (previously {previous})")
 
 
-if __name__ == "__main__":
+def main():
     request = Request(PROFILE, headers={"User-Agent": "XudongZhuAcademicSite/1.0 (+https://xdzhu.github.io/)"})
-    with urlopen(request, timeout=30) as response:
-        update(response.read().decode("utf-8"))
+    try:
+        with urlopen(request, timeout=30) as response:
+            html = response.read().decode("utf-8")
+    except HTTPError as error:
+        if error.code != 403:
+            raise
+        print("::warning::Google Scholar returned HTTP 403. Keeping the last verified snapshot.")
+        return
+
+    update(html)
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        with open(output, "a", encoding="utf-8") as stream:
+            print("verified=true", file=stream)
+
+
+if __name__ == "__main__":
+    main()
